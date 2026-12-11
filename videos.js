@@ -30,6 +30,7 @@ const VIDEOS = [
   {"url": "media/meridian-real-estate.mp4", "title": "The Meridian — Real estate", "category": "Brand Films", "client": "Spec campaign"},
   {"url": "media/smoking-us.mp4", "title": "Quit Smoking — US", "category": "Brand Films", "client": "Health awareness"},
   {"url": "media/smoking-ar.mp4", "title": "Quit Smoking — Arabic", "category": "Brand Films", "client": "Health awareness · Arabic"},
+  {"url": "media/nutrizen-magnesium.mp4", "title": "Nutrizen Magnesium — French ad", "category": "Product Ads & UGC", "client": "Nutrizen · FR"},
   {"url": "media/civela-ugc.mp4", "title": "Civela — UGC ad", "category": "Product Ads & UGC", "client": "Skincare"},
   {"url": "media/heating-jacket.mp4", "title": "Heated jacket — cinematic", "category": "Product Ads & UGC", "client": "Apparel"},
   {"url": "media/foot-patches-story.mp4", "title": "Foot patches — story ad", "category": "Product Ads & UGC", "client": "Wellness"},
