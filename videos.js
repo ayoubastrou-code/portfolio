@@ -57,7 +57,6 @@ const VIDEOS = [
   {"url": "https://drive.google.com/file/d/1TasmGoGUpxjZGTNvWsqyZC1P6h8fwPZ0/view", "title": "Product spot", "category": "AI Ads", "vertical": true},
   {"url": "https://drive.google.com/file/d/1QocPW-BpSM5edg0uwxChBRr7tXTyj-Ja/view", "title": "Product reel", "category": "AI Ads", "vertical": true},
   {"url": "media/political-satire.mp4", "title": "Political satire — street dialogue", "category": "Short-form & Reels", "client": "Social media"},
-{"url": "media/racing-reel.mp4", "title": "Racing reel — 30s", "category": "Short-form & Reels", "client": "Gaming"},
   {"url": "https://youtube.com/shorts/dWVUtXAc7b8", "title": "27 أكتوبر 2026", "category": "Short-form & Reels", "client": "pristivox · YouTube Shorts"},
   {"url": "https://youtube.com/shorts/_eEkz7UlaFo", "title": "بطل من هذا الزمن", "category": "Short-form & Reels", "client": "pristivox · YouTube Shorts"},
   {"url": "https://youtube.com/shorts/Bb1R_sfks-4", "title": "جزيرة الدكتور مورو", "category": "Short-form & Reels", "client": "pristivox · YouTube Shorts"},
