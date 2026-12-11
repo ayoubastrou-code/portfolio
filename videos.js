@@ -25,6 +25,7 @@ const SITE = {
 // الفيديو بيطلع طولي 9:16. للعرضي حط vertical: false (شورتس يوتيوب طولية لحالها، ويوتيوب العادي عرضي).
 // السطور اللي بتبدأ بـ // {"url": "media/...} مخفية لحد ما ينرفع مجلد media. امسح // من أولها عشان ترجع.
 const VIDEOS = [
+  {"url": "media/ultex-trade.mp4", "title": "ULTEX — import & export brand film", "category": "Brand Films", "client": "ULTEX · trade & logistics"},
   {"url": "media/got-milk-us.mp4", "title": "Got Milk? — US cut", "category": "Brand Films", "client": "Spec campaign"},
   {"url": "media/got-milk-me.mp4", "title": "Got Milk? — Middle East cut", "category": "Brand Films", "client": "Spec campaign · Arabic"},
   {"url": "media/meridian-real-estate.mp4", "title": "The Meridian — Real estate", "category": "Brand Films", "client": "Spec campaign"},
