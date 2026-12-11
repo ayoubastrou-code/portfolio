@@ -8,7 +8,7 @@ const SITE = {
   whatsapp: '212630172627', // فضّيه ('') عشان يختفي الزر
   hero: ['img/hero-01.jpg', 'img/hero-02.jpg', 'img/hero-03.jpg'], // صور البطاقات الثلاث فوق. فضّيها [] عشان ترجع صور أول 3 فيديوهات
   // أحسن الفيديوهات: بيطلعوا أول إشي تحت العنوان، شغالين لحالهم بدون صوت. حط اسم الملف بالترتيب اللي بدك ياه
-  featured: ['media/ultex-trade.mp4', 'media/got-milk-us.mp4', 'media/manutd-relegation.mp4', 'media/meridian-real-estate.mp4', 'media/nutrizen-magnesium.mp4', 'media/smoking-us.mp4', 'media/civela-ugc.mp4', 'media/heating-jacket.mp4'],
+  featured: ['media/got-milk-us.mp4', 'media/ultex-trade.mp4', 'media/manutd-relegation.mp4', 'media/meridian-real-estate.mp4', 'media/nutrizen-magnesium.mp4', 'media/smoking-us.mp4', 'media/civela-ugc.mp4', 'media/heating-jacket.mp4'],
   // الأقسام بالترتيب. category لازم يطابق category تبع الفيديو. title: الكلمات بين * * بتطلع بالبرتقالي
   sections: [
     { category: 'Brand Films', title: 'Brand *films*', note: 'Spec campaigns and awareness films, in English and Arabic.' },
