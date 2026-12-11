@@ -204,11 +204,13 @@ const cats = [...new Set(items.map(v => v.category).filter(Boolean))];
 function countUp(el, to) { let n = 0; const step = () => { n += Math.max(1, Math.ceil((to - n) / 8)); el.textContent = Math.min(n, to); if (n < to) requestAnimationFrame(step); }; step(); }
 countUp($('count'), items.length); countUp($('cats'), cats.length);
 
-// hero stack: first 3 videos
+// hero stack: SITE.hero images if set (each opens the matching video), else the first 3 videos' thumbnails
 const top3 = items.slice(0, 3);
+const hero = SITE.hero || [];
 $('stack').innerHTML = [0, 1, 2].map(i => {
   const v = top3[i];
-  return v ? `<button class="reel" data-i="${items.indexOf(v)}" aria-label="Play: ${esc(v.title)}"><img src="${thumb(v, true)}" onerror="${fallback(v)}" onload="${tiny(v)}" alt=""></button>`
+  const src = hero[i] ? esc(hero[i]) : v && thumb(v, true);
+  return v ? `<button class="reel" data-i="${items.indexOf(v)}" aria-label="Play: ${esc(v.title)}"><img src="${src}" ${hero[i] ? '' : `onerror="${fallback(v)}" onload="${tiny(v)}"`} alt=""></button>`
            : `<div class="reel empty-reel">video</div>`;
 }).join('');
 

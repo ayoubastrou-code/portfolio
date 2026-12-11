@@ -5,6 +5,7 @@ const SITE = {
   headline: 'Video ads that *stop the scroll*.',   // الكلمات بين * * بتطلع بالبرتقالي المائل
   tagline: 'Product and brand video ads for Reels, TikTok and YouTube, with Arabic voice-over.',
   whatsapp: '212630172627', // نفس رقم Lumiclap. غيّره أو فضّيه ('') عشان يختفي الزر
+  hero: ['img/hero-01.jpg', 'img/hero-02.jpg', 'img/hero-03.jpg'], // صور البطاقات الثلاث فوق (عملناهم بـ Flow). فضّيها [] عشان ترجع صور أول 3 فيديوهات
   marquee: [],              // كلمات إضافية للشريط المتحرك (اختياري)
 };
 
