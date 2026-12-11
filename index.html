@@ -74,6 +74,8 @@ header nav a:hover{color:var(--accent)}
 @media(max-width:520px){.fcard{height:62vh}.fcard.wide{height:auto;width:86vw;align-self:center}.feat .arrows{display:none}}
 
 
+@keyframes nudge{50%{transform:translateX(5px)}}
+.swipe{display:none}
 /* editor touches */
 .tc{display:inline-flex;align-items:center;gap:8px;font:500 13px var(--mono);padding:6px 11px;border-radius:8px;background:#100e0b;color:#f4f1ec;font-variant-numeric:tabular-nums}
 .tc i{width:7px;height:7px;border-radius:50%;background:#ff3b30;animation:blink 1s steps(2) infinite}
@@ -218,6 +220,21 @@ dialog .x{position:fixed;top:16px;inset-inline-end:20px;width:46px;height:46px;b
   .more{display:none}
   .steps{gap:12px}.box{padding:22px}
   .cta{padding:48px 20px;border-radius:22px}
+  .work-sec .note{display:none}
+  .work-sec h2{font-size:31px}
+  .work-sec .head{margin-bottom:12px}
+  .item,.item.in{flex-basis:56vw}
+  .item.wide{flex-basis:84vw}
+  .thumb .play{inset:auto auto 10px 10px;margin:0;width:38px;height:38px;transform:none}
+  .thumb .play::before{border-width:7px 0 7px 11px;margin-left:3px}
+  .swipe{display:inline-flex;align-items:center;gap:6px;margin-inline-start:10px;font:500 11px var(--mono);letter-spacing:0;color:var(--ink);background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:999px;transition:opacity .3s}
+  .swipe i{display:inline-block;font-style:normal;animation:nudge 1.2s ease-in-out infinite}
+  .work-sec.moved .swipe{opacity:0}
+  .box{display:grid;grid-template-columns:42px 1fr;column-gap:12px;padding:18px 20px}
+  .box .n{font-size:36px;grid-row:span 2}
+  .box h3{margin:2px 0;font-size:17px}
+  .box p{font-size:14px}
+  #how h2{font-size:30px}
   dialog .screen,dialog.vert .screen{width:100vw;height:auto;max-height:100dvh;border-radius:0}
   dialog.vert .screen{height:100dvh;width:auto;max-width:100vw}
   dialog p{display:none}
@@ -413,7 +430,7 @@ const card = (v, hidden) => `
 $('sections').innerHTML = secs.map(sec => `
   <section class="work-sec" id="${sec.id}" style="--c:${sec.c}"><div class="wrap">
     <div class="head">
-      <div><div class="cap"><span class="num">V${sec.n + 1}</span>${sec.list.length} videos</div>
+      <div><div class="cap"><span class="num">V${sec.n + 1}</span>${sec.list.length} videos${sec.list.length > 1 ? '<span class="swipe">swipe <i>→</i></span>' : ''}</div>
       <h2 class="display">${esc(sec.title).replace(/\*(.+?)\*/, '<em>$1</em>')}</h2></div>
       ${sec.note ? `<p class="note">${esc(sec.note)}</p>` : ''}
     </div>
@@ -424,6 +441,9 @@ document.querySelectorAll('.more').forEach(b => b.onclick = () => {
   b.previousElementSibling.querySelectorAll('.item[hidden]').forEach(x => { x.hidden = false; io.observe(x); });
   b.remove();
 });
+
+// phone: hide the swipe hint once a row has been swiped
+document.querySelectorAll('.work-sec .grid').forEach(g => g.addEventListener('scroll', () => g.closest('.work-sec').classList.add('moved'), { once: true, passive: true }));
 
 // reveal on scroll
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
