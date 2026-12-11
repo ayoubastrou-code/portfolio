@@ -183,15 +183,21 @@ document.querySelectorAll('.js-wa').forEach(a => {
   a.innerHTML = WA_ICON + (a.dataset.short ? 'WhatsApp' : 'Chat with us on WhatsApp');
 });
 
-// videos: watch / youtu.be / shorts / embed links -> { id, vertical }
+// videos: YouTube (watch / youtu.be / shorts / embed) or Google Drive (file/d/ID, shared "anyone with the link")
 const items = VIDEOS.map(v => {
+  const d = String(v.url).match(/drive\.google\.com\/file\/d\/([\w-]{20,})/);
+  if (d) return { ...v, id: d[1], drive: true, vertical: !!v.vertical };
   const m = String(v.url).match(/(?:youtu\.be\/|v=|\/shorts\/|\/embed\/|\/live\/)([\w-]{11})/);
   return m && { ...v, id: m[1], vertical: v.vertical ?? /\/shorts\//.test(v.url) };
 }).filter(Boolean);
-const thumb = v => `https://i.ytimg.com/vi/${v.id}/${v.vertical ? 'oar2' : 'maxresdefault'}.jpg`;
-const fallback = v => `this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'`;
+// Drive thumbnails are copied into thumbs/ (Drive refuses many hotlinked thumbnails at once)
+const thumb = (v, small) => v.drive ? `thumbs/${v.id}.jpg`
+  : `https://i.ytimg.com/vi/${v.id}/${v.vertical ? 'oar2' : small ? 'hqdefault' : 'maxresdefault'}.jpg`;
+const fallback = v => v.drive ? '' : `this.onerror=null;this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'`;
 // YouTube serves a 120px grey placeholder instead of a 404 for missing sizes
-const tiny = v => `if(this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'`;
+const tiny = v => v.drive ? '' : `if(this.naturalWidth<=120&&!this.src.includes('hqdefault'))this.src='https://i.ytimg.com/vi/${v.id}/hqdefault.jpg'`;
+const player = v => v.drive ? `https://drive.google.com/file/d/${v.id}/preview`
+  : `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
 
 // counters
 const cats = [...new Set(items.map(v => v.category).filter(Boolean))];
@@ -202,7 +208,7 @@ countUp($('count'), items.length); countUp($('cats'), cats.length);
 const top3 = items.slice(0, 3);
 $('stack').innerHTML = [0, 1, 2].map(i => {
   const v = top3[i];
-  return v ? `<button class="reel" data-i="${items.indexOf(v)}" aria-label="Play: ${esc(v.title)}"><img src="https://i.ytimg.com/vi/${v.id}/${v.vertical ? 'oar2' : 'hqdefault'}.jpg" onerror="${fallback(v)}" onload="${tiny(v)}" alt=""></button>`
+  return v ? `<button class="reel" data-i="${items.indexOf(v)}" aria-label="Play: ${esc(v.title)}"><img src="${thumb(v, true)}" onerror="${fallback(v)}" onload="${tiny(v)}" alt=""></button>`
            : `<div class="reel empty-reel">video</div>`;
 }).join('');
 
@@ -242,7 +248,7 @@ const th = $('theater');
 function open(i) {
   const v = items[i];
   th.classList.toggle('vert', v.vertical);
-  th.querySelector('.screen').innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title)}"></iframe>`;
+  th.querySelector('.screen').innerHTML = `<iframe src="${player(v)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="${esc(v.title)}"></iframe>`;
   th.querySelector('p').textContent = v.client ? `${v.title} · ${v.client}` : v.title;
   th.showModal();
 }
