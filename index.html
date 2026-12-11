@@ -29,7 +29,7 @@ nav{margin-inline-start:auto;display:flex;gap:26px;font-size:14px;font-weight:50
 nav a:hover{color:var(--accent)}
 
 /* hero */
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:56px;padding-bottom:40px}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:44px;padding-bottom:48px}
 .hero h1{font-size:clamp(40px,5.8vw,80px);line-height:1.02;margin:14px 0 18px}
 .hero p{font-size:19px;color:var(--mute);max-width:30em}
 .stats{display:flex;gap:36px;margin-top:34px}
@@ -45,6 +45,33 @@ nav a:hover{color:var(--accent)}
 .stack:hover .reel:nth-child(2){transform:rotate(-10deg) translateX(-18px)}
 .stack:hover .reel:nth-child(3){transform:translateY(-16px) scale(1.03)}
 .stack .empty-reel{display:grid;place-items:center;color:var(--mute);font-size:13px}
+
+
+/* featured reel */
+.feat{background:#100e0b;color:#f4f1ec;padding:64px 0 56px;position:relative;overflow:hidden}
+.feat::before{content:'';position:absolute;width:720px;height:720px;border-radius:50%;background:radial-gradient(circle,rgba(232,85,31,.28),transparent 62%);top:-360px;inset-inline-end:-200px;pointer-events:none}
+.feat .head{margin-bottom:26px;position:relative}
+.feat .cap{color:#a79f93}
+.feat .note{color:#a79f93;max-width:30em}
+.feat .arrows{display:flex;gap:10px}
+.feat .arrows button{width:48px;height:48px;border-radius:50%;border:1px solid rgba(244,241,236,.25);background:transparent;color:#f4f1ec;font-size:20px;cursor:pointer;transition:.2s}
+.feat .arrows button:hover{background:#f4f1ec;color:#100e0b}
+.rail{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(24px,calc((100vw - 1240px)/2 + 24px)) 10px;scroll-padding-inline:max(24px,calc((100vw - 1240px)/2 + 24px))}
+.rail::-webkit-scrollbar{display:none}
+.fcard{flex:none;position:relative;height:min(64vh,560px);aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#2a2520;scroll-snap-align:start;cursor:pointer;border:0;padding:0;color:#fff;text-align:start;font:inherit;transition:transform .5s var(--ease)}
+.fcard.wide{aspect-ratio:16/9}
+.fcard img,.fcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.fcard video{opacity:0;transition:opacity .6s}
+.fcard video.on{opacity:1}
+.fcard::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,0) 42%);pointer-events:none}
+.fcard .meta{position:absolute;inset-inline:18px;bottom:16px;z-index:2}
+.fcard .meta b{display:block;font:400 22px/1.15 Fraunces,serif;letter-spacing:-.01em}
+.fcard .meta span{font-size:13px;opacity:.75}
+.fcard .n{position:absolute;top:14px;inset-inline-start:16px;z-index:2;font:italic 400 15px Fraunces,serif;color:#fff;opacity:.85}
+.fcard .snd{position:absolute;top:12px;inset-inline-end:12px;z-index:2;font-size:11px;font-weight:600;letter-spacing:.05em;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);opacity:0;transition:.3s}
+.fcard:hover{transform:translateY(-6px)}
+.fcard:hover .snd{opacity:1}
+@media(max-width:520px){.fcard{height:62vh}.fcard.wide{height:auto;width:86vw;align-self:center}.feat .arrows{display:none}}
 
 /* buttons */
 .wa{display:inline-flex;align-items:center;gap:14px;height:64px;padding:0 32px;margin-top:30px;border-radius:999px;background:#1faa59;color:#fff;font-weight:600;font-size:18px;box-shadow:0 14px 30px -12px rgba(31,170,89,.7);transition:.25s var(--ease);white-space:nowrap}
@@ -126,7 +153,7 @@ dialog .x{position:fixed;top:16px;inset-inline-end:20px;width:46px;height:46px;b
 <body>
 <header><div class="wrap">
   <a class="logo" href="#top"><span class="dot"></span><span id="brand"></span></a>
-  <nav><a href="#work">Work</a><a href="#how">Process</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#featured">Showreel</a><a href="#work">Work</a><a href="#how">Process</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <main id="top">
@@ -141,6 +168,14 @@ dialog .x{position:fixed;top:16px;inset-inline-end:20px;width:46px;height:46px;b
     <div class="stack" id="stack"></div>
   </div>
 
+
+  <section class="feat" id="featured" aria-label="Selected work">
+    <div class="wrap head">
+      <div><div class="cap">Selected work</div><h2 class="display">The <em>best</em> of the reel</h2></div>
+      <div class="arrows"><button aria-label="Previous" data-dir="-1">←</button><button aria-label="Next" data-dir="1">→</button></div>
+    </div>
+    <div class="rail" id="rail"></div>
+  </section>
   <div class="marquee" aria-hidden="true"><div class="track" id="marquee"></div></div>
 
   <div id="work">
@@ -209,10 +244,11 @@ const player = v => v.drive ? `https://drive.google.com/file/d/${v.id}/preview`
   : `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&playsinline=1&modestbranding=1`;
 if (SITE.role) $('role').textContent = SITE.role;
 
+const isFeat = v => (SITE.featured || []).includes(v.url);
 // sections: SITE.sections order, then any category not listed
 const listed = (SITE.sections || []).filter(sec => items.some(v => v.category === sec.category));
 const extra = [...new Set(items.map(v => v.category || 'More'))].filter(c => !listed.some(sec => sec.category === c)).map(c => ({ category: c, title: c }));
-const secs = listed.concat(extra).map((sec, n) => ({ ...sec, n, id: 'w-' + sec.category.toLowerCase().replace(/[^a-z0-9]+/g, '-'), list: items.filter(v => (v.category || 'More') === sec.category) }));
+const secs = listed.concat(extra).map((sec, n) => ({ ...sec, n, id: 'w-' + sec.category.toLowerCase().replace(/[^a-z0-9]+/g, '-'), list: items.filter(v => (v.category || 'More') === sec.category).sort((a, b) => isFeat(b) - isFeat(a)) }));
 
 // counters
 function countUp(el, to) { let n = 0; const step = () => { n += Math.max(1, Math.ceil((to - n) / 8)); el.textContent = Math.min(n, to); if (n < to) requestAnimationFrame(step); }; step(); }
@@ -227,6 +263,27 @@ $('stack').innerHTML = [0, 1, 2].map(i => {
   return v ? `<button class="reel" data-i="${items.indexOf(v)}" aria-label="Play: ${esc(v.title)}"><img src="${src}" ${hero[i] ? '' : `onerror="${fallback(v)}" onload="${tiny(v)}"`} alt=""></button>`
            : `<div class="reel empty-reel">video</div>`;
 }).join('');
+
+
+// featured rail: SITE.featured files, playing muted while on screen
+const feat = (SITE.featured || []).map(u => items.find(v => v.url === u)).filter(Boolean);
+if (!feat.length) $('featured').remove(); else {
+  $('rail').innerHTML = feat.map((v, k) => `
+    <button class="fcard ${v.vertical ? '' : 'wide'}" data-i="${items.indexOf(v)}" aria-label="Play: ${esc(v.title)}">
+      <img src="${thumb(v)}" alt="" ${k > 3 ? 'loading="lazy"' : ''}>
+      ${v.local ? `<video muted loop playsinline preload="none" data-src="${esc(v.url)}"></video>` : ''}
+      <span class="n">${String(k + 1).padStart(2, '0')}</span><span class="snd">▶ Sound on</span>
+      <span class="meta"><b>${esc(v.title)}</b>${v.client ? `<span>${esc(v.client)}</span>` : ''}</span>
+    </button>`).join('');
+  const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const fo = new IntersectionObserver(es => es.forEach(e => {
+    const vid = e.target.querySelector('video'); if (!vid || calm) return;
+    if (e.isIntersecting) { if (!vid.src) vid.src = vid.dataset.src; vid.play().then(() => vid.classList.add('on')).catch(() => {}); }
+    else vid.pause();
+  }), { threshold: .6 });
+  document.querySelectorAll('.fcard').forEach(c => fo.observe(c));
+  document.querySelectorAll('.feat .arrows button').forEach(b => b.onclick = () => $('rail').scrollBy({ left: +b.dataset.dir * $('rail').clientWidth * .8, behavior: 'smooth' }));
+}
 
 // marquee
 const words = secs.map(sec => sec.category).concat(SITE.marquee || []);
